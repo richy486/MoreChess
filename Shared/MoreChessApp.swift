@@ -24,6 +24,7 @@ struct MoreChessApp: App {
   var body: some Scene {
     WindowGroup {
       ContentView()
+//      TestView()
     }
   }
 }

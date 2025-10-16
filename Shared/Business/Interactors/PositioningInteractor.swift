@@ -11,10 +11,28 @@ import Foundation
 
 @Observable class PositioningInteractor {
   let appState: AppState
-  let gameRepository: GameRepository = GameRepositoryRandom()
+  let gameRepository: GameRepository = GameRepositoryML()!
 
   init(appState: AppState) {
     self.appState = appState
+
+//    Task {
+//      let fetchedBoard = await gameRepository
+//        .fetchBoard(currentPlayer: appState.gameState.currentTurn,
+//                    opponent: appState.gameState.currentOpponent,
+//                    currentBoard: appState.gameState.board,
+//                    columnCount: appState.gameState.columnCount,
+//                    rowCount: appState.gameState.rowCount)
+//
+//      await MainActor.run {
+//        appState.gameState.board = fetchedBoard
+//        // Switch back
+//        appState.gameState.currentTurn = appState.gameState.currentOpponent
+//        // Check for win state
+//        checkWinState()
+//      }
+//
+//    }
   }
   
   func update(dragOffset: CGSize, from fromGridPosition: GridCoordinate) {
