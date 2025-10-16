@@ -11,7 +11,8 @@ import Foundation
 
 @Observable class PositioningInteractor {
   let appState: AppState
-  let gameRepository: GameRepository = GameRepositoryRandom()
+//  let gameRepository: GameRepository = GameRepositoryRandom()
+  let gameRepository: GameRepository = GameRepositoryFoundationModels()
 
   init(appState: AppState) {
     self.appState = appState
